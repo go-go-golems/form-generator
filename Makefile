@@ -57,3 +57,11 @@ FORM_GENERATOR_BINARY?=$(shell which form-generator 2>/dev/null || echo /usr/loc
 install:
 	go build -o ./dist/form-generator ./cmd/form-generator && \
 		cp ./dist/form-generator $(FORM_GENERATOR_BINARY)
+
+.PHONY: logcopter-generate
+logcopter-generate:
+	GOWORK=off go tool logcopter-gen -include-main -var zlog -area-prefix go-go-golems.form-generator -strip-prefix github.com/go-go-golems/form-generator ./cmd/... ./pkg/...
+
+.PHONY: logcopter-check
+logcopter-check:
+	GOWORK=off go tool logcopter-gen -include-main -var zlog -area-prefix go-go-golems.form-generator -strip-prefix github.com/go-go-golems/form-generator -check ./cmd/... ./pkg/...
